@@ -1,7 +1,14 @@
 # AI agents
 
 Devcontainer feature [`ai-agents`](https://github.com/RunDevelopmentSk/devcontainers).
-Adds `claude`, `codex`, `agy` and `auggie` CLI AI agents in the form of a [unified configuration](../docs/ai-agents.md).
+Adds `claude`, `codex`, `agy` and `auggie` CLI AI agents.
+
+The agents' configuration (rules, skills, subagents, `AGENTS.md`, `CLAUDE.md`,
+`.mcp.json`) is **not part of this feature** – it is materialized from the
+project's **AI harness** repository, mounted into the devcontainer at
+`_shared/ai-harness`. See the `run-ai-harness` repository
+([RunDevelopmentSk/run-ai-harness](https://github.com/RunDevelopmentSk/run-ai-harness))
+for the harness hierarchy, creating a project harness and the setup steps.
 
 ## Installation
 
@@ -14,11 +21,23 @@ Add the following to the end of the `.devcontainer/post-create.sh` file:
 bash "$(dirname "${BASH_SOURCE[0]}")/post-create-ai-agents.sh"
 ```
 
-Add the following to the end of the `.devcontainer/post-start.sh` file:
+Mount the project's AI harness repository in
+`.devcontainer/docker-compose.yml`, next to the other `_shared` mounts; the
+container path is always `_shared/ai-harness`, whatever the repo is called
+(adjust `/mnt` to the project's workspace folder):
+
+```yaml
+- ../../my-project-ai-harness:/mnt/_shared/ai-harness:cached
+```
+
+Add the following to the end of the `.devcontainer/post-start.sh` file
+(adjust `/mnt` to the project's workspace folder):
 
 ```sh
-# AI agents: materialize the symlinked rules dir that auggie can't read as a symlink
-bash "$(dirname "${BASH_SOURCE[0]}")/post-start-ai-agents.sh"
+# AI harness: materialize the AI artifacts from the mounted harness repo
+if [ -f "/mnt/_shared/ai-harness/scripts/sync-workspace.sh" ]; then
+    bash /mnt/_shared/ai-harness/scripts/sync-workspace.sh /mnt
+fi
 ```
 
 Add the following to the `.gitignore` file:
@@ -27,20 +46,24 @@ Add the following to the `.gitignore` file:
 #
 # AI agents
 #
+# AI harness - materialized from _shared/ai-harness by its
+# scripts/sync-workspace.sh (post-start); never edit or commit these copies
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/.claude/
+/.codex/
+/.augment/
+/.mcp.json
 # ignore local overrides (per-developer notes/settings, never commit)
 *.local.md
 *.local.json
 *.local.toml
-# ignore the materialized copy of .agents/rules (auggie symlinked-rules workaround),
-# recreated on every container start by post-start-ai-agents.sh
-.augment/rules
 ```
 
 Add the following to the `.devcontainer/.env.init` file:
 
 ```sh
-# define API key for run-transcribe skill
-#TRANSCRIBE_OPENAI_API_KEY=???
 # per-agent install toggles: 0 skips the agent's installation on container
 # creation; any other value, or no entry at all, installs it
 #AI_AGENTS_INSTALL_CLAUDE=0
@@ -49,36 +72,17 @@ Add the following to the `.devcontainer/.env.init` file:
 #AI_AGENTS_INSTALL_AUGGIE=0
 ```
 
-If `CLAUDE.md` is a symlink to `AGENTS.md`, replace it with the `CLAUDE.md` file of this feature.
-If it is already a file, keep its project-specific `## Claude Code specifics` section.
+In a project upgraded from an older version of this feature, also:
 
-Remove files if they exist:
-
-- .agents/agents/run.compare-solutions.md
-- .agents/agents/run.compare-solutions.toml
-- .agents/agents/scripts/run.compare-solutions-fanout.sh
-- .agents/commands/run.compare-solutions.md
-- .agents/rules/run.dry-and-brief.md
-- .devcontainer/agents.md
-- .devcontainer/post-create-agents.sh, remove also mention in .devcontainer/post-create.sh
-- .devcontainer/post-start-agents.sh, remove also mention in .devcontainer/post-start.sh
-- commands that only wrapped a skill (the skill is invoked directly as `/run-<name>`):
-  - .agents/commands/run.add-agent-asset.md
-  - .agents/commands/run.compare-agent-outputs.md
-  - .agents/commands/run.convert-to-markdown.md
-  - .agents/commands/run.estimate-time.md
-  - .agents/commands/run.integrate-devcontainer-addon.md
-  - .agents/commands/run.remove-devcontainer-addon.md
-  - .agents/commands/run.review-changes.md
-  - .agents/commands/run.save-chat.md
-  - .agents/commands/run.save-response.md
-  - .agents/commands/run.transcribe.md
+- remove `.devcontainer/post-start-ai-agents.sh` and its call in
+  `.devcontainer/post-start.sh` (the harness sync replaces it),
+- `git rm -r` the committed AI artifacts now provided by the harness:
+  `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`, `.codex/`, `.mcp.json`
+  (project-specific content moves into the project's harness repo first),
+- remove the old `.augment/rules` entry from `.gitignore` (covered by the
+  `/.augment/` entry above).
 
 Rebuild the devcontainer.
-
-## Known limitation
-
-`post-start-ai-agents.sh` > `materialize_dir` is a **temporary workaround**: `auggie` currently fails to read any files through a symlinked directory (`.augment/rules` silently reports zero entries), so this script replaces that symlink with a real, gitignored directory containing a fresh copy of the source files on every container start. After editing `.agents/rules/`, reopen the devcontainer to get the changes copied over. See the [temporary workaround note](../docs/ai-agents.md#temporary-workaround-materialized-rules) in `docs/ai-agents.md` for details. Once the tool resolves symlinked directories correctly, drop `post-start-ai-agents.sh`, its call in `post-start.sh`, and go back to a plain symlink for `.augment/rules`.
 
 ## Removal
 
