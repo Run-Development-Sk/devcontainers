@@ -41,7 +41,16 @@ Add the following to the `.devcontainer/.env.init` file:
 ```sh
 # define API key for run-transcribe skill
 #TRANSCRIBE_OPENAI_API_KEY=???
+# per-agent install toggles: 0 skips the agent's installation on container
+# creation; any other value, or no entry at all, installs it
+#AI_AGENTS_INSTALL_CLAUDE=0
+#AI_AGENTS_INSTALL_AGY=0
+#AI_AGENTS_INSTALL_CODEX=0
+#AI_AGENTS_INSTALL_AUGGIE=0
 ```
+
+If `CLAUDE.md` is a symlink to `AGENTS.md`, replace it with the `CLAUDE.md` file of this feature.
+If it is already a file, keep its project-specific `## Claude Code specifics` section.
 
 Remove files if they exist:
 
@@ -53,6 +62,17 @@ Remove files if they exist:
 - .devcontainer/agents.md
 - .devcontainer/post-create-agents.sh, remove also mention in .devcontainer/post-create.sh
 - .devcontainer/post-start-agents.sh, remove also mention in .devcontainer/post-start.sh
+- commands that only wrapped a skill (the skill is invoked directly as `/run-<name>`):
+  - .agents/commands/run.add-agent-asset.md
+  - .agents/commands/run.compare-agent-outputs.md
+  - .agents/commands/run.convert-to-markdown.md
+  - .agents/commands/run.estimate-time.md
+  - .agents/commands/run.integrate-devcontainer-addon.md
+  - .agents/commands/run.remove-devcontainer-addon.md
+  - .agents/commands/run.review-changes.md
+  - .agents/commands/run.save-chat.md
+  - .agents/commands/run.save-response.md
+  - .agents/commands/run.transcribe.md
 
 Rebuild the devcontainer.
 

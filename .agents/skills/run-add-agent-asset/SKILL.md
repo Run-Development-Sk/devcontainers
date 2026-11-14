@@ -21,7 +21,7 @@ Skill for safely adding new agent artifacts so that they work across all agents 
 
 - **rule** – always/frequently valid guardrails (`.agents/rules/run.<name>.md`),
 - **skill** – repeatable procedure/workflow (`.agents/skills/run-<name>/SKILL.md`),
-- **command** – short entry point `/run.<name>` (`.agents/commands/run.<name>.md`),
+- **command** – short entry point `/run.<name>` (`.agents/commands/run.<name>.md`) to something that is not a skill (e.g. a subagent); never a wrapper of a skill – skills are invoked directly as `/run-<name>`,
 - **subagent** – isolated specialist with its own prompt (`.agents/agents/run.<name>.*`).
 
 If it is not a new type of artifact, **new symlinks are not needed** – existing ones in `docs/ai-agents.md` already ensure cross-tool discovery.
@@ -36,7 +36,7 @@ If it is not a new type of artifact, **new symlinks are not needed** – existin
 - **context economy** – size an artifact by when it is loaded, not by how much there is to say:
   - **always in context** (every session, every agent): always-apply rule bodies, `AGENTS.md`, and the `description` of every skill, command, and subagent – keep these minimal and free of motivational prose or content restated elsewhere (e.g. do not repeat the `description` in the body),
   - skill/subagent `description` drives activation (`agent_requested` / `model_decision`) and delegation – 2–4 lines: what it does + trigger phrases; procedure details belong in the body, which loads only on activation,
-  - command `description` is not used for model activation (commands are user-invoked) – one line in the form "Entry point to the `run-<name>` skill – <what it does>",
+  - command `description` is not used for model activation (commands are user-invoked) – one line in the form "Entry point to the `run.<name>` subagent – <what it does>",
   - bodies of on-demand rules, skills, commands, and subagents load only on use – completeness there costs nothing per session; prefer an on-demand rule (`agent_requested` / `model_decision` / `glob`) for guidance that applies only to a specific kind of work or area of the code, while guidance for everything inside a single subdirectory belongs in a nested `AGENTS.md` in that subdirectory (see `docs/ai-agents.md`).
 
 ## 3. Cookbook by type
@@ -52,13 +52,14 @@ If it is not a new type of artifact, **new symlinks are not needed** – existin
 
 - Directory + `SKILL.md` with **mandatory** frontmatter `name` (= `run-<name>`) and `description`.
 - Optional subdirectories `scripts/`, `references/`, `assets/`.
-- No registration is needed elsewhere – agents auto-discover skills.
+- No registration is needed elsewhere – agents auto-discover skills. Claude Code, Antigravity and Auggie invoke a skill directly as `/run-<name>`, Codex as `$run-<name>`. Do not add a command that only wraps a skill.
 
 ### Command (`.agents/commands/run.<name>.md`)
 
 - File `run.<name>.md` -> `/run.<name>`; an additional subdirectory adds a further namespace (`frontend/run.component.md` -> `/frontend:run.component`).
 - Frontmatter with a `description` field (folded scalar, e.g., `description: >-`).
-- **Codex** does not support slash commands – use the corresponding skill directly there; the command should be a thin entry point referencing the skill.
+- Only for an entry point to something that is not a skill (e.g. a subagent); the command is a thin entry point referencing it.
+- **Codex** does not support slash commands – use the referenced artifact directly there.
 
 ### Subagent (`.agents/agents/`)
 
@@ -87,4 +88,3 @@ After creation, verify that the artifact is visible to each relevant agent:
 
 - `docs/ai-agents.md` – **source of truth** about unified configuration and symlinks.
 - `.agents/rules/run.secret-safety.md` – never include secrets in artifacts – neither in files nor in prompts.
-- `.agents/commands/run.add-agent-asset.md` – paired command `/run.add-agent-asset` (entry point to this skill).

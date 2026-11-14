@@ -16,7 +16,7 @@ Details on how to use individual AI agents are described below.
 **File `AGENTS.md` and contents of `.agents/` folder is used as one source of truth** for project instructions, rules, commands, skills and subagents across all agents:
 
 - [`AGENTS.md`](../AGENTS.md) in the root directory – main project instructions in the standard [agents.md](https://agents.md/) format. Accepted by:
-  - `claude` (symlink `CLAUDE.md`)
+  - `claude` via [`CLAUDE.md`](../CLAUDE.md) – a real file (not a symlink) that starts with the `@AGENTS.md` import, optionally followed by a `## Claude Code specifics` section for Claude-only notes (skills/subagents usage, hooks, permissions); project rules belong to `AGENTS.md`, not there
   - `auggie`
   - `codex`
   - `agy`
@@ -44,7 +44,6 @@ Details on how to use individual AI agents are described below.
 The commands to create symbolic links are (the path to the linked folder or file is always relative to the location of the link):
 
 ```sh
-ln -s AGENTS.md CLAUDE.md
 ln -s ../.agents/rules .augment/rules
 ln -s ../.agents/commands .claude/commands
 ln -s ../.agents/skills .claude/skills
@@ -70,7 +69,7 @@ Local/shared/project-owned rules, commands, skills, and subagents are namespaced
 - **rules** (`.agents/rules/run.<name>.md`), **commands** (`.agents/commands/run.<name>.md`), **subagents** (`.agents/agents/run.<name>.md` / `.toml`) use a dot-separated `run.<name>` file name,
 - **skills** (`.agents/skills/run-<name>/SKILL.md`) use a hyphen-separated `run-<name>` directory name; the skill's frontmatter `name:` matches the directory name.
 
-Avoid double-prefixing (`run.run.<name>`, `run-run-<name>`). A command that is a thin entry point to a skill shares the same base name across both prefix styles (e.g. command `/run.add-agent-asset` <-> skill `run-add-agent-asset`).
+Avoid double-prefixing (`run.run.<name>`, `run-run-<name>`).
 
 ### Rules
 
@@ -121,7 +120,11 @@ Sources: [Auggie – Rules](https://docs.augmentcode.com/cli/rules), [Codex – 
 
 ### Commands
 
-Custom slash commands are in `.agents/commands/*.md` (Markdown; each file creates a `/<name>` command). Discovery by agent:
+Custom slash commands are in `.agents/commands/*.md` (Markdown; each file creates a `/<name>` command).
+
+Skills need no command: Claude Code, Antigravity and Auggie invoke a skill directly as `/run-<name>`, Codex as `$run-<name>`. A command exists only as an entry point to something that is not a skill – currently `/run.compare-subagent-outputs`, the entry point to a subagent.
+
+Discovery by agent:
 
 | Agent       | Discovery                                                                                               |
 | ----------- | ------------------------------------------------------------------------------------------------------- |
@@ -308,8 +311,8 @@ Commands ("slash commands") for standard work with the `claude` CLI are:
 - **create a copy of conversation:** `/branch`, to come back to parent conversation use `resume`
 - **fork conversation:** `/fork`, to come back to parent conversation use arrow left (`<-`) on empty promt line, see [docs](https://code.claude.com/docs/en/commands) > `/fork`
 - **copy last response:** `/copy`, `/copy [N]` to select a specific response
-- **save conversation to file:** `/export`, you can also use the added `/run.save-chat` command. Before running `/run.save-chat`, it is recommended to create a copy of the conversation using `/branch` so that the history of the original conversation remains untouched
-- **code-review:** `/code-review` or you can use the added `/run.review-changes` command or `/run-review-changes` skill
+- **save conversation to file:** `/export`, you can also use the added `/run-save-chat` skill. Before running `/run-save-chat`, it is recommended to create a copy of the conversation using `/branch` so that the history of the original conversation remains untouched
+- **code-review:** `/code-review` or you can use the added `/run-review-changes` skill
 - **list and select skill:** `/skills`
 - **show usage/credits:**
   - `/usage` – current 5h and week window token usage
@@ -318,7 +321,7 @@ Commands ("slash commands") for standard work with the `claude` CLI are:
 - **debugging:** `claude --debug-file ./claude-debug.log`
 - **exit work:** `/exit`
 
-See also other added commands in `.agents/commands` and skills in `.agents/skills`.
+See also other added skills in `.agents/skills` and commands in `.agents/commands`.
 
 For keyboard shortcuts [see](https://code.claude.com/docs/en/interactive-mode).
 
@@ -411,15 +414,15 @@ Commands ("slash commands") for standard work with the `auggie` CLI are:
 - **compact conversation:** has no built-in command
 - **create a copy of conversation:** `/fork`, to come back to parent conversation use `/sessions`
 - **copy last response:** `/copy`
-- **save conversation to file:** has no built-in command, but you can use the added `/run.save-chat` command. Before running `/run.save-chat`, it is recommended to create a copy of the conversation using `/fork` so that the history of the original conversation remains untouched
-- **code-review:** has no built-in command, but you can use the added `/run.review-changes` command or `/run-review-changes` skill
+- **save conversation to file:** has no built-in command, but you can use the added `/run-save-chat` skill. Before running it, it is recommended to create a copy of the conversation using `/fork` so that the history of the original conversation remains untouched
+- **code-review:** has no built-in command, but you can use the added `/run-review-changes` skill
 - **list and select skill:** `/skills`
 - **show usage/credits:** no built-in command; view consumption on the [web dashboard](https://app.augmentcode.com/account/analytics)
 - **update:** `auggie update`
 - **debugging:** `auggie --log-level debug --log-file ./auggie-debug.log` ([docs](https://docs.augmentcode.com/cli/reference#diagnostics)). Useful e.g. to debug indexing failure (to identify problematic files)
 - **exit work:** `/exit`
 
-See also other added commands in `.agents/commands` and skills in `.agents/skills`.
+See also other added skills in `.agents/skills` and commands in `.agents/commands`.
 
 Keyboard shortcuts:
 

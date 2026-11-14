@@ -18,7 +18,7 @@ subcommands); this file is the procedure around it.
 ## When to use
 
 - "transcribe recording/meeting", "prepis nahrávky/stretnutia", "prepíš záznam",
-- the entry point is also the command `/run.transcribe`.
+- the skill is invoked directly as `/run-transcribe` (Claude Code, Antigravity, Auggie) or `$run-transcribe` (Codex).
 
 ## 1. Input
 
@@ -153,5 +153,3 @@ Work efficiently: do not draft the whole output in your reasoning first - go thr
 - Overlapping speech stays partly `[???]` - no step can separate it reliably.
 
 ## Related
-
-- `.agents/commands/run.transcribe.md` - paired command `/run.transcribe` (entry point to this skill).
