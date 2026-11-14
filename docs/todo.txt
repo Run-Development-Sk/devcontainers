@@ -1,6 +1,7 @@
+- oddeľ túto verziu do osobitného repozitára kde bude toto main vetva
 - run.transcribe - nech sa agent ždy spýta či chce diarized (rozdelenie na osoby) alebo nondiarized (všetko spolu) výstup. Pomocné json súbory nech sa namiesto:
     - `tmp/transcribe-work/.../chunk_01_0-1205.json`
-    - `tmp/transcribe-work/.../chunk_01_0-1205.second-pass.json` 
+    - `tmp/transcribe-work/.../chunk_01_0-1205.second-pass.json`
     volajú:
     - `tmp/transcribe-work/.../chunk_01_0-1205.diarized.json`
     - `tmp/transcribe-work/.../chunk_01_0-1205.nondiarized.json`
