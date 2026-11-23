@@ -7,7 +7,7 @@ The following coding AI agents are available in devcontainer:
 - **Codex** (VS Code extension) and/or `codex` (Codex CLI)
 - `agy` (**Antigravity** CLI)
 
-You can download the current version for a given project from [github.com/RunDevelopmentSk/devcontainers](https://github.com/RunDevelopmentSk/devcontainers) > `features/ai-agents`.
+You can download the current version for a given project from [github.com/Run-Development-Sk/devcontainers](https://github.com/Run-Development-Sk/devcontainers) > `features/ai-agents`.
 
 Details on how to use individual AI agents are described below.
 

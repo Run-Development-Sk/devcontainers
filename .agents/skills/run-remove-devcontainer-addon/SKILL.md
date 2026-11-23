@@ -2,7 +2,7 @@
 name: run-remove-devcontainer-addon
 description: >-
   Remove a previously integrated devcontainer add-on (a template or feature folder from
-  https://github.com/RunDevelopmentSk/devcontainers) from the current project, following
+  https://github.com/Run-Development-Sk/devcontainers) from the current project, following
   the `## Removal` instructions in its `.devcontainer/<add-on>.md` descriptor; accepts the
   add-on name as an argument, otherwise lists the integrated add-ons and asks. Builds a
   removal plan and asks for explicit confirmation before deleting anything. Use for

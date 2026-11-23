@@ -1,6 +1,6 @@
 # Speckit tools for AI agents
 
-Devcontainer feature [`ai-agents-speckit`](https://github.com/RunDevelopmentSk/devcontainers). Adds [speckit tools](https://github.com/github/spec-kit) for AI agents.
+Devcontainer feature [`ai-agents-speckit`](https://github.com/Run-Development-Sk/devcontainers). Adds [speckit tools](https://github.com/github/spec-kit) for AI agents.
 
 It only makes sense to add this feature if the `ai-agents` feature is already added.
 

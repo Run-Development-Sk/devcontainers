@@ -7,7 +7,7 @@ pip install -r ./.devcontainer/requirements.txt --break-system-packages
 
 # install CLI tools using pipx
 echo "" && echo "Installing runtools..."
-pipx install "runtools @ git+https://git@github.com/RunDevelopmentSk/runtools.git@main"
+pipx install "runtools @ git+https://git@github.com/Run-Development-Sk/runtools.git@main"
 
 if command -v git >/dev/null 2>&1; then
     # git: add safe.directory exception for workspace folder (* = for any folder in fact)

@@ -1,13 +1,13 @@
 # AI agents
 
-Devcontainer feature [`ai-agents`](https://github.com/RunDevelopmentSk/devcontainers).
+Devcontainer feature [`ai-agents`](https://github.com/Run-Development-Sk/devcontainers).
 Adds `claude`, `codex`, `agy` and `auggie` CLI AI agents.
 
 The agents' configuration (rules, skills, subagents, `AGENTS.md`, `CLAUDE.md`,
 `.mcp.json`) is **not part of this feature** – it is materialized from the
 project's **AI harness** repository, mounted into the devcontainer at
 `_shared/ai-harness`. See the `run-ai-harness` repository
-([RunDevelopmentSk/run-ai-harness](https://github.com/RunDevelopmentSk/run-ai-harness))
+([Run-Development-Sk/run-ai-harness](https://github.com/Run-Development-Sk/run-ai-harness))
 for the harness hierarchy, creating a project harness and the setup steps.
 
 ## Installation

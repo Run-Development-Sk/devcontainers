@@ -1,6 +1,6 @@
 # Superpowers tools for AI agents
 
-Devcontainer feature [`ai-agents-superpowers`](https://github.com/RunDevelopmentSk/devcontainers). Adds [superpowers tools](https://github.com/obra/superpowers) for AI agents.
+Devcontainer feature [`ai-agents-superpowers`](https://github.com/Run-Development-Sk/devcontainers). Adds [superpowers tools](https://github.com/obra/superpowers) for AI agents.
 
 It only makes sense to add this feature if the `ai-agents` feature is already added.
 

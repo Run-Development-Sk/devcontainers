@@ -1,6 +1,6 @@
 # AI agents
 
-Devcontainer feature [`ai-agents`](https://github.com/RunDevelopmentSk/devcontainers).
+Devcontainer feature [`ai-agents`](https://github.com/Run-Development-Sk/devcontainers).
 Adds `claude`, `codex`, `agy` and `auggie` CLI AI agents in the form of a [unified configuration](../docs/ai-agents.md).
 
 ## Installation

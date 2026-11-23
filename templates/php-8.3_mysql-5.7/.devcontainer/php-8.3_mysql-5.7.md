@@ -1,6 +1,6 @@
 # PHP 8.3 + MySQL 5.7
 
-Devcontainer template [`php-8.3_mysql-5.7`](https://github.com/RunDevelopmentSk/devcontainers).
+Devcontainer template [`php-8.3_mysql-5.7`](https://github.com/Run-Development-Sk/devcontainers).
 Development environment for PHP 8.3 projects with a MySQL 5.7 database, mostly
 for projects built on the company PHP MVC framework "fajnwork".
 

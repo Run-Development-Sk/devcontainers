@@ -2,7 +2,7 @@
 name: run-integrate-devcontainer-addon
 description: >-
   Integrate a devcontainer add-on (a template or feature folder from
-  https://github.com/RunDevelopmentSk/devcontainers, e.g. `templates/odoo-19`,
+  https://github.com/Run-Development-Sk/devcontainers, e.g. `templates/odoo-19`,
   `features/ai-agents`) into the current project: apply the instructions of its copied-in
   `.devcontainer/<add-on>.md` descriptor and reconcile project files the raw copy
   overwrote; with a clean working tree, first offers to fetch and copy the add-on.
@@ -13,7 +13,7 @@ description: >-
 # run-integrate-devcontainer-addon
 
 Skill for finishing the manual step of "copy a template or feature folder from
-[RunDevelopmentSk/devcontainers](https://github.com/RunDevelopmentSk/devcontainers) into a
+[Run-Development-Sk/devcontainers](https://github.com/Run-Development-Sk/devcontainers) into a
 project" - it reads the add-on's own `.devcontainer/<add-on>.md` instructions and applies them,
 and reconciles any project file the raw copy overwrote so project-specific content is not lost.
 
@@ -57,11 +57,11 @@ Run `git status --porcelain` (repo root).
 
 1. Ask the user which add-on to integrate (list the immediate subfolders of `templates/` and
    `features/` in
-   [RunDevelopmentSk/devcontainers](https://github.com/RunDevelopmentSk/devcontainers) as
+   [Run-Development-Sk/devcontainers](https://github.com/Run-Development-Sk/devcontainers) as
    candidates if known, otherwise fetch both category listings first; present candidates with
    their category prefix, e.g. `templates/odoo-19` or `features/ai-agents`).
 2. Clone the source repo shallowly into a temporary directory outside the project (e.g.
-   `git clone --depth 1 https://github.com/RunDevelopmentSk/devcontainers <tmp-dir>`).
+   `git clone --depth 1 https://github.com/Run-Development-Sk/devcontainers <tmp-dir>`).
 3. Copy the chosen add-on folder's _contents_ (not the folder itself) into the project root,
    exactly like a manual copy would (this reproduces the overwrite the add-on's own
    `## Installation` section describes).
