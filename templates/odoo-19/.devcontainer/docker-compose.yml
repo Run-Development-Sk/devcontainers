@@ -44,14 +44,6 @@ services:
       # Store VS Code global storage data in named volume
       # to preserve them even after the container is rebuild
       - app-vscode-global-storage:/home/developer/.vscode-server/data/User/globalStorage
-      # Store Claude Code config/login/settings
-      - app-claude-code:/home/developer/.claude
-      # Store Antigravity / Gemini config/login/settings
-      - app-gemini:/home/developer/.gemini
-      # Store Codex config/login/settings
-      - app-codex:/home/developer/.codex
-      # Store Auggie config/login/settings
-      - app-augment:/home/developer/.augment
     extra_hosts:
       # Map `host.docker.internal` to the host machine so that it is accesible
       # from inside docker container like http://host.docker.internal
@@ -102,9 +94,5 @@ volumes:
   app-data:
   app-preserved:
   app-vscode-global-storage:
-  app-claude-code:
-  app-gemini:
-  app-codex:
-  app-augment:
   db-data:
   pgadmin-data:

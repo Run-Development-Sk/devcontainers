@@ -9,6 +9,10 @@ Copy the contents of the `templates/odoo-19` folder into the project folder.
 
 In a project upgraded from an older version of this template, also:
 
+- if the project uses the `ai-agents` feature, apply the
+  `.devcontainer/docker-compose.yml` step of its descriptor
+  (`.devcontainer/ai-agents.md`) again: the copy of this template overwrites
+  the file, including the agents' volumes and the AI harness mount,
 - run `bash .devcontainer/migrate-volumes.sh` on the host before rebuilding the
   devcontainer. It copies the data of the renamed volumes of the `app` service
   into the volumes of the current names; its header describes the details.
