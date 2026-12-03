@@ -11,7 +11,7 @@ fi
 
 if [ "${AI_AGENTS_INSTALL_CLAUDE:-1}" != "0" ]; then
   # install Claude Code CLI
-  echo "" && echo "Installing Claude Code CLI..."
+  echo "" && echo "Installing Claude Code CLI... (to skip add 'AI_AGENTS_INSTALL_CLAUDE=0' to .devcontainer/.env)"
   # - fix ownership of volume-mounted dir (docker-compose.yml creates it as root if not pre-existing in image)
   sudo chown "$CURRENT_USER:$CURRENT_USER" "$HOME/.claude"
   # - persist ~/.claude.json inside the mounted ~/.claude volume
@@ -31,11 +31,41 @@ if [ "${AI_AGENTS_INSTALL_CLAUDE:-1}" != "0" ]; then
   # - install
   curl -fsSL https://claude.ai/install.sh | bash
   echo "Claude Code CLI (claude): $(claude --version || true) installed"
+else
+    echo "" && echo "Skipping installation of Claude Code CLI... (to install remove 'AI_AGENTS_INSTALL_CLAUDE=0' from .devcontainer/.env)"
+fi
+
+if [ "${AI_AGENTS_INSTALL_CODEX:-1}" != "0" ]; then
+  # install Codex CLI
+  echo "" && echo "Installing Codex CLI... (to skip add 'AI_AGENTS_INSTALL_CODEX=0' to .devcontainer/.env)"
+  # - fix ownership of volume-mounted dir (docker-compose.yml creates it as root if not pre-existing in image)
+  sudo chown "$CURRENT_USER:$CURRENT_USER" "$HOME/.codex"
+  # - install (official installer first; falls back to npm if it fails)
+  if ! curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 bash; then
+    echo "Official Codex installer failed, falling back to npm install..."
+    npm install -g @openai/codex
+  fi
+  echo "Codex CLI (codex): $(codex --version || true) installed"
+else
+    echo "" && echo "Skipping installation of Codex CLI... (to install remove 'AI_AGENTS_INSTALL_CODEX=0' from .devcontainer/.env)"
+fi
+
+if [ "${AI_AGENTS_INSTALL_AUGGIE:-1}" != "0" ]; then
+  # install Auggie CLI (Augment Code)
+  # NOTE: Node is pre-installed via nvm in the Dockerfile, so npm is available without sudo
+  echo "" && echo "Installing Auggie CLI... (to skip add 'AI_AGENTS_INSTALL_AUGGIE=0' to .devcontainer/.env)"
+  # - fix ownership of volume-mounted dir (docker-compose.yml creates it as root if not pre-existing in image)
+  sudo chown "$CURRENT_USER:$CURRENT_USER" "$HOME/.augment"
+  # - install
+  npm install -g @augmentcode/auggie
+  echo "Auggie CLI (auggie): $(auggie --version || true) installed"
+else
+    echo "" && echo "Skipping installation of Auggie CLI... (to install remove 'AI_AGENTS_INSTALL_AUGGIE=0' from .devcontainer/.env)"
 fi
 
 if [ "${AI_AGENTS_INSTALL_AGY:-1}" != "0" ]; then
   # install Antigravity CLI
-  echo "" && echo "Installing Antigravity CLI..."
+  echo "" && echo "Installing Antigravity CLI... (to skip add 'AI_AGENTS_INSTALL_AGY=0' to .devcontainer/.env)"
   # - fix ownership of volume-mounted dir (docker-compose.yml creates it as root if not pre-existing in image)
   sudo chown "$CURRENT_USER:$CURRENT_USER" "$HOME/.gemini"
   # - install
@@ -46,28 +76,6 @@ if [ "${AI_AGENTS_INSTALL_AGY:-1}" != "0" ]; then
   if [ ! -L "tmp/.antigravity" ] && [ ! -e "tmp/.antigravity" ]; then
     ln -s "$HOME/.gemini/antigravity-cli/brain" "tmp/.antigravity"
   fi
-fi
-
-if [ "${AI_AGENTS_INSTALL_CODEX:-1}" != "0" ]; then
-  # install Codex CLI
-  echo "" && echo "Installing Codex CLI..."
-  # - fix ownership of volume-mounted dir (docker-compose.yml creates it as root if not pre-existing in image)
-  sudo chown "$CURRENT_USER:$CURRENT_USER" "$HOME/.codex"
-  # - install (official installer first; falls back to npm if it fails)
-  if ! curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 bash; then
-    echo "Official Codex installer failed, falling back to npm install..."
-    npm install -g @openai/codex
-  fi
-  echo "Codex CLI (codex): $(codex --version || true) installed"
-fi
-
-if [ "${AI_AGENTS_INSTALL_AUGGIE:-1}" != "0" ]; then
-  # install Auggie CLI (Augment Code)
-  # NOTE: Node is pre-installed via nvm in the Dockerfile, so npm is available without sudo
-  echo "" && echo "Installing Auggie CLI..."
-  # - fix ownership of volume-mounted dir (docker-compose.yml creates it as root if not pre-existing in image)
-  sudo chown "$CURRENT_USER:$CURRENT_USER" "$HOME/.augment"
-  # - install
-  npm install -g @augmentcode/auggie
-  echo "Auggie CLI (auggie): $(auggie --version || true) installed"
+else
+    echo "" && echo "Skipping installation of Antigravity CLI... (to install remove 'AI_AGENTS_INSTALL_AGY=0' from .devcontainer/.env)"
 fi

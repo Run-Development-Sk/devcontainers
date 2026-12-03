@@ -27,7 +27,7 @@ container path is always `_shared/ai-harness`, whatever the repo is called
 (adjust `/mnt` to the project's workspace folder):
 
 ```yaml
-- ../../my-project-ai-harness:/mnt/_shared/ai-harness:cached
+- ../../<my-project>-ai-harness:/mnt/_shared/ai-harness:cached
 ```
 
 Add the following to the end of the `.devcontainer/post-start.sh` file
@@ -37,6 +37,8 @@ Add the following to the end of the `.devcontainer/post-start.sh` file
 # AI harness: materialize the AI artifacts from the mounted harness repo
 if [ -f "/mnt/_shared/ai-harness/scripts/sync-workspace.sh" ]; then
     bash /mnt/_shared/ai-harness/scripts/sync-workspace.sh /mnt
+else
+    echo "" && echo "No AI harness found"
 fi
 ```
 
