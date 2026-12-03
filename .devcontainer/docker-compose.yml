@@ -6,8 +6,6 @@ services:
     #   context: ..
     #   dockerfile: .devcontainer/Dockerfile.fajnubuntu-noble-20251013
     image: developmentrunsk/fajnubuntu:noble-20251013
-    # To make it run on ARM processors too
-    platform: linux/amd64
     # Enable an init process and interactive TTY to properly handle signals,
     # prevent zombie processes, and support interactive shells/tools
     init: true
