@@ -28,6 +28,16 @@ the project as built on the "fajnwork" framework.
   Keep `default.gitconfig` (`core.hooksPath`) and `.githooks/pre-commit`
   unless the project does not use `.pre-commit-config.yaml`.
 
+In a project upgraded from an older version of this template, run
+`bash .devcontainer/migrate-volumes.sh` on the host before rebuilding the
+devcontainer. It copies the data of the renamed volumes of the `app` service
+into the volumes of the current names; its header describes the details. Once
+the rebuilt devcontainer works with the migrated data, remove the former
+volumes by the `docker volume rm` command the script prints.
+
+In a newly installed project, delete `.devcontainer/migrate-volumes.sh`: there
+are no former volumes to migrate.
+
 Rebuild the devcontainer.
 
 ## Git configuration and hooks

@@ -27,18 +27,18 @@ services:
       - $HOME/.gitconfig:/home/ubuntu/.gitconfig #:ro - do not use read-only because of changes done in post-create.sh
       - $HOME/.ssh:/home/ubuntu/.ssh:ro
       # Store image user files placed under preserved folder in named volume
-      - app-ubuntu-preserved:/home/ubuntu/preserved
+      - app-preserved:/home/ubuntu/preserved
       # Store VS Code global storage data in named volume
       # to preserve them even after the container is rebuild
-      - app-ubuntu-vscode-global-storage:/home/ubuntu/.vscode-server/data/User/globalStorage
+      - app-vscode-global-storage:/home/ubuntu/.vscode-server/data/User/globalStorage
       # Store Claude Code config/login/settings
-      - app-ubuntu-claude-code:/home/ubuntu/.claude
+      - app-claude-code:/home/ubuntu/.claude
       # Store Antigravity / Gemini config/login/settings
-      - app-ubuntu-gemini:/home/ubuntu/.gemini
+      - app-gemini:/home/ubuntu/.gemini
       # Store Codex config/login/settings
-      - app-ubuntu-codex:/home/ubuntu/.codex
+      - app-codex:/home/ubuntu/.codex
       # Store Auggie config/login/settings
-      - app-ubuntu-augment:/home/ubuntu/.augment
+      - app-augment:/home/ubuntu/.augment
     extra_hosts:
       # Map `host.docker.internal` to the host machine so that it is accesible
       # from inside docker container like http://host.docker.internal
@@ -50,9 +50,9 @@ services:
       #- my-local-domain:host-gateway
 
 volumes:
-  app-ubuntu-preserved:
-  app-ubuntu-vscode-global-storage:
-  app-ubuntu-claude-code:
-  app-ubuntu-gemini:
-  app-ubuntu-codex:
-  app-ubuntu-augment:
+  app-preserved:
+  app-vscode-global-storage:
+  app-claude-code:
+  app-gemini:
+  app-codex:
+  app-augment:

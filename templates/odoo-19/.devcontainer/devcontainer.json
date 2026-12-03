@@ -1,7 +1,7 @@
 {
   "name": "${localWorkspaceFolderBasename}",
   "dockerComposeFile": "docker-compose.yml",
-  "service": "odoo",
+  "service": "app",
   "workspaceFolder": "/mnt",
   "postStartCommand": "bash ./.devcontainer/post-start.sh",
   "postCreateCommand": "bash ./.devcontainer/post-create.sh",

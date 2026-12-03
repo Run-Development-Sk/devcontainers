@@ -41,18 +41,18 @@ services:
       - $HOME/.gitconfig:/home/developer/.gitconfig:ro
       - $HOME/.ssh:/home/developer/.ssh:ro
       # Store image user files placed under preserved folder in named volume
-      - app-developer-preserved:/home/developer/preserved
+      - app-preserved:/home/developer/preserved
       # Store VS Code global storage data in named volume
       # to preserve them even after the container is rebuild
-      - app-developer-vscode-global-storage:/home/developer/.vscode-server/data/User/globalStorage
+      - app-vscode-global-storage:/home/developer/.vscode-server/data/User/globalStorage
       # Store Claude Code config/login/settings
-      - app-developer-claude-code:/home/developer/.claude
+      - app-claude-code:/home/developer/.claude
       # Store Antigravity / Gemini config/login/settings
-      - app-developer-gemini:/home/developer/.gemini
+      - app-gemini:/home/developer/.gemini
       # Store Codex config/login/settings
-      - app-developer-codex:/home/developer/.codex
+      - app-codex:/home/developer/.codex
       # Store Auggie config/login/settings
-      - app-developer-augment:/home/developer/.augment
+      - app-augment:/home/developer/.augment
     extra_hosts:
       # Map `host.docker.internal` to the host machine so that it is accesible
       # from inside docker container like http://host.docker.internal
@@ -97,10 +97,10 @@ services:
       - db
 
 volumes:
-  app-developer-preserved:
-  app-developer-vscode-global-storage:
-  app-developer-claude-code:
-  app-developer-gemini:
-  app-developer-codex:
-  app-developer-augment:
+  app-preserved:
+  app-vscode-global-storage:
+  app-claude-code:
+  app-gemini:
+  app-codex:
+  app-augment:
   mysql_data:
