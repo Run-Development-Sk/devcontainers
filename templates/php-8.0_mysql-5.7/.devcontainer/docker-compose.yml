@@ -40,6 +40,10 @@ services:
       # must be created in the .devcontainer folder.
       - $HOME/.gitconfig:/home/developer/.gitconfig:ro
       - $HOME/.ssh:/home/developer/.ssh:ro
+      # Create named volumes for each home subfolder separately as making a single
+      # named volume for whole home folder would hide image updates of the home content
+      # and accumulate stale files across rebuilds.
+      #
       # Store image user files placed under preserved folder in named volume
       - app-preserved:/home/developer/preserved
       # Store VS Code global storage data in named volume
