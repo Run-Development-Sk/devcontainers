@@ -1,8 +1,4 @@
 - porovnaj AI artefakty z features/ai-agents-with-harness s AI artefaktami v run-ai-harness
-- vytvor `.claude/settings.json`:
-    {
-        "idleCompaction": false
-    }
 - oddeľ túto verziu do osobitného repozitára kde bude toto main vetva
 - run.transcribe - nech sa agent ždy spýta či chce diarized (rozdelenie na osoby) alebo nondiarized (všetko spolu) výstup. Pomocné json súbory nech sa namiesto:
     - `tmp/transcribe-work/.../chunk_01_0-1205.json`
