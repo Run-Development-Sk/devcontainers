@@ -99,6 +99,9 @@ Add the following to the `.gitignore` file:
 *.local.md
 *.local.json
 *.local.toml
+# service account keys of run-gsheet-api and run-gdoc-api (secrets, never commit)
+/.devcontainer/gsheet-sa-key.json
+/.devcontainer/gdoc-sa-key.json
 ```
 
 In a project upgraded from an older version of this feature, also:

@@ -1,3 +1,4 @@
+- porovnaj AI artefakty z features/ai-agents-with-harness s AI artefaktami v run-ai-harness
 - vytvor `.claude/settings.json`:
     {
         "idleCompaction": false

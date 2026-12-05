@@ -1,0 +1,55 @@
+<!-- Content of project.task.description. Name, project, parent, stage, tags,
+     assignee, deadline, estimate, priority and dependencies have their own
+     fields on the record and are never repeated here – see the field table in
+     run-pm-ticket-writer, "Ticket structure and comments". -->
+
+<p><strong>Pripomienky DD.MM.YYYY:</strong> [najnovšie pripomienky sa pripisujú
+sem, na vrch; staršie zostávajú nižšie a neprepisujú sa. Ak nie sú žiadne,
+odstavec sa vynechá.]</p>
+
+<h2>Cieľ</h2>
+<p>Čo má používateľ vedieť spraviť a prečo (1–3 vety).</p>
+
+<h2>Kontext</h2>
+<p>Odkazy na relevantné zdroje – dokumentácia (<code>$PM_PROJECT_DOCS_PATH</code>),
+zdrojový kód (<code>$PM_PROJECT_PATH</code>), súvisiace tikety, prípadne požiadavka
+z master tiketu (<code>$PM_PROJECT_MASTER_TICKET</code>), ak sa používa. Ak tiket
+vznikol z riadku tabuľky projektu (<code>$PM_PROJECT_SHEET_ID</code>), uveď jeho
+pôvod v tvare „list <em>názov listu</em>, id <em>N</em>“ – id je hodnota prvého
+stĺpca riadku, nie jeho poradové číslo. Ak tiket vychádza zo sekcie Google
+dokumentu projektu (<code>$PM_PROJECT_DOC_ID</code>), uveď ju v tvare „dokument,
+sekcia <em>nadpis sekcie</em>“; ak má dokument viac záložiek, v tvare „dokument,
+záložka <em>názov záložky</em>, sekcia <em>nadpis sekcie</em>“.</p>
+
+<h2>Aktuálny vs. požadovaný stav</h2>
+<ul>
+  <li><strong>Aktuálny stav:</strong> …</li>
+  <li><strong>Požadovaný stav:</strong> …</li>
+</ul>
+
+<h2>Akceptačné kritériá</h2>
+<ul class="o_checklist">
+  <li>…</li>
+  <li>…</li>
+</ul>
+
+<h2>Dotknuté časti</h2>
+<p>[Moduly, modely, views, práva, reporty, integrácie, migrácie – podľa povahy
+projektu.]</p>
+
+<h2>Test scenáre</h2>
+<ul>
+  <li>…</li>
+</ul>
+
+<h2>Závislosti</h2>
+<p>Strojový záznam závislostí je pole „Blocked By“ (<code>depend_on_ids</code>)
+na tikete – sem patrí len prípadné zdôvodnenie, prečo závislosť existuje.</p>
+
+<h2>Riziká</h2>
+<ul>
+  <li>…</li>
+</ul>
+
+<h2>Poznámky</h2>
+<p>[Čokoľvek ďalšie – technický plán, otvorené otázky.]</p>

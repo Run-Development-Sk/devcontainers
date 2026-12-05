@@ -17,6 +17,7 @@ Docker images used by these devcontainers are maintained in repo https://github.
 The project also includes features that can be added to templates. These are contained in `features/`. Currently, the following features are available:
 
 - `features/ai-agents` - adds `claude`, `codex`, `agy`, and `auggie` CLI AI agents via a [unified configuration](docs/ai-agents.md).
+- `features/ai-agents-with-harness` - an alternative to `features/ai-agents` that also carries the AI artifacts (rules, skills, subagents) and links them for the individual agents by symlinks, see [unified configuration](features/ai-agents-with-harness/docs/ai-agents.md).
 - `features/ai-agents-speckit` - adds [speckit tools](https://github.com/github/spec-kit) for AI agents.
 - `features/ai-agents-superpowers` - adds [superpowers tools](https://github.com/obra/superpowers) for AI agents.
 
